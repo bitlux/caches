@@ -13,7 +13,8 @@ const (
 	URL = "https://www.fizzymagic.net/Geocaching/Info/RaceAgainstTime.php?Entry="
 )
 
-// guessChar returns the ASCII char of the best guess for the index'th byte of guess.
+// guessChar returns the ASCII char of the best guess for the index'th byte of
+// guess.
 func guessChar(guess []byte, index int) byte {
 	var currentGuess byte = '!'
 	var longestTime time.Duration
@@ -29,7 +30,7 @@ func guessChar(guess []byte, index int) byte {
 		util.Must(err)
 		_, err = io.ReadAll(res.Body)
 		util.Must(err)
-		res.Body.Close()
+		util.Must(res.Body.Close())
 		since := time.Since(start)
 
 		fmt.Printf("%s: %s\n", string(guess), since)
@@ -45,7 +46,10 @@ func guessChar(guess []byte, index int) byte {
 }
 
 func main() {
-	http.Get(URL) // Prime the pump.
+	// Prime the pump, otherwise the first http.Get is unusually slow.
+	_, err := http.Get(URL)
+	util.Must(err)
+
 	guess := []byte("0000000000000000")
 	for i := range 16 {
 		guess[i] = guessChar(guess, i)
