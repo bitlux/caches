@@ -44,5 +44,5 @@ func main() {
 		letters := digitsToLetters(digits)
 		digits = lettersToDigits(letters)
 	}
-	fmt.Println(digits)
+	fmt.Printf("%v\n", digits)
 }
